@@ -1,0 +1,107 @@
+---
+import Base from '../layouts/Base.astro';
+const ico = {
+  cal: '<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>',
+  pin: '<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 21s7-6.2 7-11a7 7 0 10-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>',
+  clock: '<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+};
+import news from '../data/news.json';
+const today = new Date().toISOString().slice(0, 10);
+const items = news.filter((n) => !n.until || n.until >= today);
+---
+<Base title="Home" home>
+  <section class="hero">
+    <div class="hero-inner">
+      <img class="crest" src="/uploads/2019/10/AASR.png" alt="Double-headed eagle crest of the Scottish Rite" width="130" height="130" />
+      <p class="eyebrow">Memphis TN Valley</p>
+      <h1>Ancient &amp; Accepted<br /><em>Scottish Rite</em></h1>
+      <span class="rule"><i></i></span>
+      <p class="lede">Expand your mind. Expand your knowledge. Further your search of light.</p>
+      <div class="cta">
+        <a class="btn btn-gold" href="/forms/">Want to Join?</a>
+        <a class="btn btn-ghost" href="/about-us/">Learn Our Story</a>
+      </div>
+    </div>
+    <a class="scroll" href="#info" aria-label="Scroll down"><svg width="22" height="34" viewBox="0 0 22 34" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1" y="1" width="20" height="32" rx="10"/><path class="dot" d="M11 8v6"/></svg></a>
+  </section>
+
+  {items.length > 0 && (
+    <section class="news container" aria-label="News and events">
+      <p class="eyebrow dark">News &amp; Events</p>
+      <div class="news-track" data-news>
+        {items.map((n) => (
+          <article class="news-item">
+            {n.image && <img src={n.image} alt="" loading="lazy" />}
+            <div>
+              <h2>{n.title}</h2>
+              <p>{n.text}</p>
+              {n.link && <a href={n.link}>{n.linkText || 'Learn more'} →</a>}
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+  )}
+
+  <section id="info" class="info container">
+    <div class="info-card reveal"><span set:html={ico.cal} /><h2>Stated Meetings</h2><p>First Tuesday of every month, except June, July and August. Dinner at 6:00 PM.</p><a href="/calendar/">View calendar →</a></div>
+    <div class="info-card reveal"><span set:html={ico.pin} /><h2>Find Us</h2><p>825 Union Ave.<br />Memphis, TN 38103</p><a href="https://www.google.com/maps/place/825+Union+Ave,+Memphis,+TN+38103" target="_blank" rel="noopener">Get directions →</a></div>
+    <div class="info-card reveal"><span set:html={ico.clock} /><h2>Office Hours</h2><p>Monday – Friday<br />9:00 A.M. – 3:00 P.M.<br />Tours by appointment.</p><a href="/contact-us/">Contact the office →</a></div>
+  </section>
+
+  <section class="split container">
+    <div class="split-img reveal"><img src="/uploads/2019/11/Antique_buld.jpg" alt="The Memphis Scottish Rite Cathedral" loading="lazy" /></div>
+    <div class="split-text reveal">
+      <p class="eyebrow dark">Since 1886</p>
+      <h2>A Memphis landmark and a fraternity of light</h2>
+      <p>The original charter of the Memphis Consistory was issued in 1886. The cornerstone of the present Scottish Rite Cathedral was laid in May of 1909, and the Memphis bodies have met there ever since.</p>
+      <p>Reunions are held each spring and fall, when new brethren receive the degrees of the Rite.</p>
+      <p><a class="btn btn-dark" href="/degrees/">Explore the Degrees</a> <a class="btn btn-line" href="/reunion/">Reunion Schedule</a></p>
+    </div>
+  </section>
+
+  <section class="join">
+    <div class="container join-in">
+      <div class="reveal">
+        <p class="eyebrow">Membership</p>
+        <h2>Begin your search of light</h2>
+        <p><span class="d-only">Scan the QR code to fill out a digital petition, or download</span><span class="m-only">Download</span> the printable petition and questionnaire.</p>
+        <p><a class="btn btn-gold" href="/forms/">Petition &amp; Forms</a> <a class="btn btn-ghost" href="https://login.scottishrite.org/login" target="_blank" rel="noopener">Pay Dues Online</a></p>
+      </div>
+      <div class="qr reveal"><img src="/uploads/2024/08/Memphis-QR-code.png" alt="QR code for the digital petition" width="200" height="200" loading="lazy" /></div>
+    </div>
+  </section>
+
+  <section class="container recog">
+    <h2 class="center reveal">Special Recognition</h2>
+    <span class="rule dark"><i></i></span>
+    <div class="recog-grid">
+      <figure class="reveal"><img src="/uploads/2019/10/SGIG2.jpg" alt="MWPGM Joe Harrison" loading="lazy" /><figcaption><strong>MWPGM Joe Harrison</strong>SGIG of the Supreme Council<br />In the Orient of Tennessee</figcaption></figure>
+      <figure class="reveal"><img src="/uploads/2024/04/2024-mwgm-buddy-leach.png" alt="MWGM Buddy C. Leach" loading="lazy" /><figcaption><strong>MWGM Buddy C. Leach</strong>The Grand Lodge of Tennessee<br />Free &amp; Accepted Masons</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="creed">
+    <div class="container reveal">
+      <svg class="q" width="48" height="40" viewBox="0 0 48 40" aria-hidden="true"><path fill="currentColor" d="M0 40V22C0 9 7 2 19 0l2 5C13 7 10 12 10 18h10v22H0zm27 0V22C27 9 34 2 46 0l2 5c-8 2-11 7-11 13h10v22H27z"/></svg>
+      <blockquote>The cause of human progress is our cause, the enfranchisement of human thought our supreme wish, the freedom of human conscience our mission, and the guarantee of equal rights to all peoples everywhere, the end of our contention.</blockquote>
+      <p class="eyebrow">The Scottish Rite Creed</p>
+    </div>
+  </section>
+</Base>
+
+<script>
+  const t = document.querySelector<HTMLElement>('[data-news]');
+  if (t && t.children.length > 1 && !matchMedia('(prefers-reduced-motion: reduce), (max-width:700px)').matches) {
+    let paused = false;
+    t.addEventListener('pointerenter', () => (paused = true));
+    t.addEventListener('pointerleave', () => (paused = false));
+    t.addEventListener('focusin', () => (paused = true));
+    setInterval(() => {
+      if (paused) return;
+      const w = t.clientWidth;
+      const end = t.scrollLeft + w >= t.scrollWidth - 4;
+      t.scrollTo({ left: end ? 0 : t.scrollLeft + w, behavior: 'smooth' });
+    }, 7000);
+  }
+</script>

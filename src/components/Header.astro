@@ -1,0 +1,28 @@
+---
+import { nav } from '../site';
+const here = Astro.url.pathname;
+const active = (i) => i.href === here || i.children?.some((c) => c.href === here);
+---
+<header class="site-header">
+  <div class="container bar">
+    <a class="brand" href="/"><img src="/uploads/2019/10/AASR.png" alt="" width="46" height="46" /><span><b>Memphis</b> Scottish Rite</span></a>
+    <input type="checkbox" id="navtoggle" class="navtoggle" aria-label="Toggle menu" />
+    <label for="navtoggle" class="burger" aria-hidden="true"><i></i><i></i><i></i></label>
+    <nav aria-label="Main">
+      <ul>
+        {nav.map((i) => (
+          <li class:list={[{ has: i.children }, { current: active(i) }]}>
+            {i.href
+              ? <a href={i.href} {...(i.external ? { target: '_blank', rel: 'noopener' } : {})}>{i.label}</a>
+              : <span tabindex="0">{i.label}<svg width="10" height="6" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span>}
+            {i.children && (
+              <ul class="sub">
+                {i.children.map((c) => <li><a href={c.href}>{c.label}</a></li>)}
+              </ul>
+            )}
+          </li>
+        ))}
+      </ul>
+    </nav>
+  </div>
+</header>
