@@ -15,6 +15,6 @@ Through the support of Scottish Rite members, these clinics, centers and program
 
 The Memphis Scottish Rite has established the Scottish Rite Foundation which raises funds to support the language disorder center located on the UT Health Science Center in Memphis. This is a program contained within the Boling Center for Developmental Disabilities. For more information, contact the Boling Center at:
 
-[https://www.uthsc.edu/bcdd/services/demonstration/scottish.php](https://www.uthsc.edu/bcdd/services/demonstration/scottish.php)
+[[https://www.uthsc.edu/bcdd/services/demonstration/scottish.php](https://www.uthsc.edu/cdd/partners/scottish-rite.php)]
 
 Or to make a donation, mail to the Memphis Scottish Rite, 825 Union Ave. Memphis, TN 38103. Checks must be made out to the Scottish Rite Foundation.
